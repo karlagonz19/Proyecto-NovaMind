@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jaydelin Paulino Hernández & Karla Gonzalez Rodriguez">
+ <meta name="description" content="Laptops, tablets, accesorios y recursos digitales diseñados para impulsar tu rendimiento académico.">
+  <meta property="og:title" content="NovaMind">
+    <meta property="og:image" content="imagen-de-previsualizacion.jpg">
+  <title>NovaMind – Laptops</title>
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="laptop.css">
+  
+</head>
+<body>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-body">
+        <!-- Gallery -->
+        <div class="modal-gallery">
+          <div class="modal-main-img" id="modalMainImg">💻</div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+        <!-- Info -->
+        <div class="modal-info">
+          <div class="modal-tags" id="modalTags"></div>
+          <h2 id="modalName"></h2>
+          <div class="modal-rating">
+            <span class="modal-stars" id="modalStars"></span>
+            <span class="modal-rating-count" id="modalReviews"></span>
+          </div>
+          <div class="modal-price-wrap">
+            <span class="modal-price" id="modalPrice"></span>
+            <span class="modal-price-dop">DOP</span>
+            <span class="modal-price-old" id="modalPriceOld"></span>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="specs-title">Especificaciones</div>
+          <div class="specs-grid" id="modalSpecs"></div>
+          <div class="qty-wrap">
+            <span class="qty-label">Cantidad</span>
+            <div class="qty-ctrl">
+              <button class="qty-ctrl-btn" onclick="changeModalQty(-1)">−</button>
+              <span class="qty-ctrl-num" id="modalQty">1</span>
+              <button class="qty-ctrl-btn" onclick="changeModalQty(1)">+</button>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-modal-cart" id="btnModalCart" onclick="addModalToCart()">🛒 Agregar al carrito</button>
+            <button class="btn-modal-wish" id="btnModalWish" onclick="toggleModalWish()">♡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="NovaMind logo.png" alt="logo" class="icon.logo" width="80px">
+      
+      </div>
+      <a href="Untitled-1.html" class="nav-link-brand">
+    <span class="nav-brand">Nova<span>Mind</span></span>
+</a>
+    </div>
+    <div class="nav-links">
+      <a href="Productos.html">Productos</a>
+      <a href="Nosotros.html">Nosotros</a>
+       <a href="Contactanos.html">Contactanos</a>
+    </div>
+    <div class="nav-right">
+      <button class="cart-nav-btn" onclick="openCart()">🛒 <span class="cart-badge" id="cartBadge">0</span></button>
+      <div class="container-user"> 
+<a href="sesion.html"><img src="NovaMind logo.png" alt="Usuario" class="user-icon"></a>
+						</div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="Untitled-1.html">Inicio</a><span>›</span>
+        <a href="Productos.html">Productos</a><span>›</span>
+        <span class="current">Laptops</span>
+      </div>
+      <h1>💻 Laptops para <span>estudiantes</span></h1>
+      <p>Rendimiento académico sin compromisos. Encuentra la laptop ideal para tu carrera, con garantía extendida y financiamiento estudiantil.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><div class="dot"></div> <span id="totalCount">8</span> productos disponibles</div>
+        <div class="hero-meta-item"><div class="dot"></div> Envío a campus universitarios</div>
+        <div class="hero-meta-item"><div class="dot"></div> Garantía 2 años incluida</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <span class="filter-label">Filtrar:</span>
+    <div class="filter-chips" id="filterChips">
+      <div class="chip active" data-filter="all">Todos</div>
+      <div class="chip" data-filter="economica">Menos de $25,000</div>
+      <div class="chip" data-filter="gaming">Gaming</div>
+      <div class="chip" data-filter="ultrabook">Ultrabook</div>
+      <div class="chip" data-filter="2en1">2 en 1</div>
+      <div class="chip" data-filter="oferta">Oferta</div>
+    </div>
+    <div class="filter-sort">
+      <select id="sortSelect">
+        <option value="default">Ordenar: Relevancia</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="rating">Mejor calificados</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PROMO -->
+  <div style="padding:1.5rem 2rem 0">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h3>🎓 Financiamiento estudiantil disponible</h3>
+        <p>Hasta 12 cuotas sin interés con tu carnet universitario. Sin fiador requerido.</p>
+      </div>
+      <button class="btn-promo" onclick="showToast('¡Te contactaremos sobre el financiamiento! 📞')">Ver condiciones</button>
+    </div>
+  </div>
+
+  <!-- CATALOG -->
+  <div class="catalog-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Marca</div>
+        <div class="sidebar-option"><input type="checkbox" id="apple" checked><label for="apple">Apple</label><span class="count">3</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="dell"><label for="dell">Dell</label><span class="count">1</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="hp"><label for="hp">HP</label><span class="count">1</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="lenovo"><label for="lenovo">Lenovo</label><span class="count">1</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="asus"><label for="asus">ASUS</label><span class="count">1</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Precio (DOP)</div>
+        <div class="price-range"><input type="number" value="5000"><span>–</span><input type="number" value="110000"></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">RAM</div>
+        <div class="sidebar-option"><input type="checkbox" id="r8"><label for="r8">8 GB</label><span class="count">3</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="r16" checked><label for="r16">16 GB</label><span class="count">4</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="r18"><label for="r18">18 GB</label><span class="count">1</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Tipo</div>
+        <div class="sidebar-option"><input type="checkbox" id="ultra"><label for="ultra">Ultrabook</label><span class="count">3</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="gaming2"><label for="gaming2">Gaming</label><span class="count">1</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="t2en1"><label for="t2en1">2 en 1</label><span class="count">1</span></div>
+      </div>
+    </aside>
+
+    <main class="prod-area">
+      <div class="prod-area-header">
+        <div class="result-count">Mostrando <strong id="visibleCount">8</strong> productos</div>
+      </div>
+      <div class="prod-grid" id="prodGrid">
+
+        <div class="prod-card" data-filter="economica" data-price="24990" data-rating="5" data-id="0">
+          <div class="prod-img p1" onclick="openModal(0)"><img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6d1821a7-6381-429b-8ac5-bb6dc2bf284d.jpg" alt="Laptop Académica Pro" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'Laptop Académica Pro')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag new">Nuevo</span><span class="prod-tag best">Más vendido</span></div>
+            <h3 onclick="openModal(0)">Laptop Académica Pro</h3>
+            <div class="prod-specs">Intel i5 · 8 GB RAM · SSD 256 GB · 15.6"</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(128 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$24,990 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Laptop Académica Pro',24990,'💻','p1')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="ultrabook oferta" data-price="38500" data-rating="5" data-id="1">
+          <div class="prod-img p2" onclick="openModal(1)"><img src="data:image/webp;base64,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" alt="Ultrabook Slim 14" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'Ultrabook Slim 14')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag sale">Oferta</span></div>
+            <h3 onclick="openModal(1)">Ultrabook Slim 14</h3>
+            <div class="prod-specs">Intel i7 · 16 GB RAM · SSD 512 GB · 14" FHD</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(94 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$38,500 <span class="dop">DOP</span> <span class="price-old">$44,000</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Ultrabook Slim 14',38500,'🖥️','p2')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="ultrabook" data-price="72000" data-rating="5" data-id="2">
+          <div class="prod-img p3" onclick="openModal(2)"><img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-macbook-air-m2-starlight-202208?wid=1144&hei=1144&fmt=jpeg&qlt=90" alt="MacBook Air M2" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'MacBook Air M2')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag new">Nuevo</span></div>
+            <h3 onclick="openModal(2)">MacBook Air M2</h3>
+            <div class="prod-specs">Apple M2 · 8 GB RAM · SSD 256 GB · 13.6" Retina</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(211 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$72,000 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'MacBook Air M2',72000,'🍎','p3')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="gaming" data-price="55990" data-rating="4" data-id="3">
+          <div class="prod-img p4" onclick="openModal(3)"><img src="https://www.asus.com/media/Odin/Websites/global/ProductLine/20200824120546.jpg" alt="ASUS ROG Estudiantil" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'ASUS ROG Estudiantil')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag">Gaming</span></div>
+            <h3 onclick="openModal(3)">ASUS ROG Estudiantil</h3>
+            <div class="prod-specs">AMD Ryzen 7 · 16 GB RAM · SSD 512 GB · RTX 3060</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★☆</span><span class="rating-count">(67 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$55,990 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'ASUS ROG Estudiantil',55990,'🎮','p4')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="2en1 oferta" data-price="32800" data-rating="4" data-id="4">
+          <div class="prod-img p5" onclick="openModal(4)"><img src="https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8NzMzMzd8aW1hZ2UvcG5nfGhiYS9oMGUvOTQxMzc1OTQzNDc4Mi5wbmd8ZmUwZjliNzI5NDAzMDJhZjVhMGMzZWFhOGEyYWViZmVhZmVhMzYzN2IxZDI0Y2RiZmQ3ODAxNDc4NjIyNjUzOA/lenovo-flex-5-14-hero.png" alt="Lenovo Flex 5" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'Lenovo Flex 5')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag">2 en 1</span><span class="prod-tag sale">Oferta</span></div>
+            <h3 onclick="openModal(4)">Lenovo Flex 5</h3>
+            <div class="prod-specs">Intel i5 · 16 GB RAM · SSD 512 GB · Táctil 360°</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★☆</span><span class="rating-count">(52 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$32,800 <span class="dop">DOP</span> <span class="price-old">$37,500</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Lenovo Flex 5',32800,'📐','p5')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="economica" data-price="21500" data-rating="5" data-id="5">
+          <div class="prod-img p6" onclick="openModal(5)"><img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6505/6505042_sd.jpg" alt="HP Pavilion 15" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'HP Pavilion 15')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag best">Popular</span></div>
+            <h3 onclick="openModal(5)">HP Pavilion 15</h3>
+            <div class="prod-specs">Intel i5 · 8 GB RAM · SSD 256 GB · Full HD</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(145 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$21,500 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'HP Pavilion 15',21500,'⚡','p6')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="ultrabook" data-price="42000" data-rating="5" data-id="6">
+          <div class="prod-img p1" onclick="openModal(6)"><img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/295db317-6cf1-4f53-a99a-c0610221ba8b.jpg" alt="Dell Inspiron 14" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'Dell Inspiron 14')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag new">Nuevo</span></div>
+            <h3 onclick="openModal(6)">Dell Inspiron 14</h3>
+            <div class="prod-specs">Intel i7 · 16 GB RAM · SSD 1 TB · Batería 12h</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(88 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$42,000 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Dell Inspiron 14',42000,'🔋','p1')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-card" data-filter="oferta" data-price="95000" data-rating="5" data-id="7">
+          <div class="prod-img p3" onclick="openModal(7)"><img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m3-max-pro-spaceblack-202402?wid=1144&hei=1144&fmt=jpeg&qlt=90" alt="MacBook Pro 14" loading="lazy"><button class="wishlist-btn" onclick="event.stopPropagation(); toggleWish(this,'MacBook Pro 14')">♡</button></div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag">Diseño</span><span class="prod-tag sale">Oferta</span></div>
+            <h3 onclick="openModal(7)">MacBook Pro 14"</h3>
+            <div class="prod-specs">Apple M3 Pro · 18 GB RAM · SSD 512 GB · ProMotion</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(302 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$95,000 <span class="dop">DOP</span> <span class="price-old">$108,000</span></div>
+              <button class="btn-add" onclick="addToCart(this,'MacBook Pro 14',95000,'🎨','p3')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="features-strip">
+    <div class="feat-strip-item"><div class="feat-strip-icon">🚚</div><div class="feat-strip-text"><div class="t">Envío a campus</div><div class="s">+20 universidades del país</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">🛡️</div><div class="feat-strip-text"><div class="t">Garantía 2 años</div><div class="s">En todos los equipos</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">💳</div><div class="feat-strip-text"><div class="t">Financiamiento fácil</div><div class="s">Cuotas sin interés</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">🔧</div><div class="feat-strip-text"><div class="t">Soporte 24/7</div><div class="s">En períodos de exámenes</div></div></div>
+  </div>
+
+  <footer>
+    <div class="f-brand">Nova<span>Mind</span></div>
+    <div class="f-sub">Tecnología para estudiantes</div>
+    <div class="f-links"><a href="#">Productos</a><a href="#">Nosotros</a><a href="#">Soporte</a><a href="#">Política de privacidad</a><a href="#">Términos de uso</a></div>
+    <div class="f-copy">© 2026 NovaMind. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    /* ── PRODUCT DATA ── */
+    const PRODUCTS = [
+      {
+        name: 'Laptop Académica Pro', price: 24990, priceOld: null,
+        img: 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6d1821a7-6381-429b-8ac5-bb6dc2bf284d.jpg',
+        icon: '💻', bg: '#d4eaf8',
+        stars: '★★★★★', reviews: '128 reseñas',
+        tags: [{t:'Nuevo',c:'new'},{t:'Más vendido',c:'best'}],
+        desc: 'La laptop académica perfecta para estudiantes que necesitan rendimiento y durabilidad en largas jornadas de estudio. Ideal para programación, diseño y ofimática.',
+        thumbs: ['https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6d1821a7-6381-429b-8ac5-bb6dc2bf284d.jpg'],
+        specs: [{l:'Procesador',v:'Intel Core i5'},{l:'RAM',v:'8 GB DDR4'},{l:'Almacenamiento',v:'SSD 256 GB'},{l:'Pantalla',v:'15.6" Full HD'},{l:'Sistema',v:'Windows 11'},{l:'Batería',v:'Hasta 8 horas'}]
+      },
+      {
+        name: 'Ultrabook Slim 14', price: 38500, priceOld: 44000,
+        img: 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6de84dac-113f-4706-b24a-f59478d45910.jpg',
+        icon: '🖥️', bg: '#dde8f8',
+        stars: '★★★★★', reviews: '94 reseñas',
+        tags: [{t:'Oferta',c:'sale'}],
+        desc: 'Ultradelgada y ultrapoderosa. Con procesador Intel i7 de última generación y pantalla Full HD, esta laptop está lista para cualquier reto académico.',
+        thumbs: ['https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6de84dac-113f-4706-b24a-f59478d45910.jpg'],
+        specs: [{l:'Procesador',v:'Intel Core i7'},{l:'RAM',v:'16 GB DDR5'},{l:'Almacenamiento',v:'SSD 512 GB'},{l:'Pantalla',v:'14" FHD IPS'},{l:'Sistema',v:'Windows 11 Pro'},{l:'Peso',v:'1.2 kg'}]
+      },
+      {
+        name: 'MacBook Air M2', price: 72000, priceOld: null,
+        img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-macbook-air-m2-starlight-202208?wid=1144&hei=1144&fmt=jpeg&qlt=90',
+        icon: '🍎', bg: '#c8d8f4',
+        stars: '★★★★★', reviews: '211 reseñas',
+        tags: [{t:'Nuevo',c:'new'}],
+        desc: 'El chip M2 lleva el MacBook Air a otro nivel. Diseño sin ventiladores, pantalla Liquid Retina de 13.6" y hasta 18 horas de batería. La laptop preferida de estudiantes creativos.',
+        thumbs: ['https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-macbook-air-m2-starlight-202208?wid=1144&hei=1144&fmt=jpeg&qlt=90'],
+        specs: [{l:'Chip',v:'Apple M2'},{l:'RAM',v:'8 GB unificada'},{l:'Almacenamiento',v:'SSD 256 GB'},{l:'Pantalla',v:'13.6" Liquid Retina'},{l:'Batería',v:'Hasta 18 horas'},{l:'Sistema',v:'macOS Sequoia'}]
+      },
+      {
+        name: 'ASUS ROG Estudiantil', price: 55990, priceOld: null,
+        img: 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/66cb/66cb7c8b-37d9-4d91-a3ca-cf46c13bd26d.jpg',
+        icon: '🎮', bg: '#b8d8f0',
+        stars: '★★★★☆', reviews: '67 reseñas',
+        tags: [{t:'Gaming',c:'def'}],
+        desc: 'Potencia gaming para ingeniería y diseño 3D. Con GPU RTX 3060 y pantalla de 144Hz, rinde al máximo en renderizado, simulaciones y por supuesto, en tus juegos favoritos.',
+        thumbs: ['https://pisces.bbystatic.com/image2/BestBuy_US/images/products/66cb/66cb7c8b-37d9-4d91-a3ca-cf46c13bd26d.jpg'],
+        specs: [{l:'Procesador',v:'AMD Ryzen 7'},{l:'RAM',v:'16 GB DDR5'},{l:'Almacenamiento',v:'SSD 512 GB'},{l:'GPU',v:'RTX 3060 6GB'},{l:'Pantalla',v:'15.6" 144Hz FHD'},{l:'Sistema',v:'Windows 11'}]
+      },
+      {
+        name: 'Lenovo Flex 5', price: 32800, priceOld: 37500,
+        img: 'https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8NzMzMzd8aW1hZ2UvcG5nfGhiYS9oMGUvOTQxMzc1OTQzNDc4Mi5wbmd8ZmUwZjliNzI5NDAzMDJhZjVhMGMzZWFhOGEyYWViZmVhZmVhMzYzN2IxZDI0Y2RiZmQ3ODAxNDc4NjIyNjUzOA/lenovo-flex-5-14-hero.png',
+        icon: '📐', bg: '#e0f0f8',
+        stars: '★★★★☆', reviews: '52 reseñas',
+        tags: [{t:'2 en 1',c:'def'},{t:'Oferta',c:'sale'}],
+        desc: 'Tablet y laptop en una. La pantalla táctil 360° te permite usarla como tablet para tomar apuntes con lápiz digital o como laptop para tus trabajos. Perfecta para clases presenciales.',
+        thumbs: ['https://p1-ofp.static.pub/medias/bWFzdGVyfHJvb3R8NzMzMzd8aW1hZ2UvcG5nfGhiYS9oMGUvOTQxMzc1OTQzNDc4Mi5wbmd8ZmUwZjliNzI5NDAzMDJhZjVhMGMzZWFhOGEyYWViZmVhZmVhMzYzN2IxZDI0Y2RiZmQ3ODAxNDc4NjIyNjUzOA/lenovo-flex-5-14-hero.png'],
+        specs: [{l:'Procesador',v:'Intel Core i5'},{l:'RAM',v:'16 GB DDR4'},{l:'Almacenamiento',v:'SSD 512 GB'},{l:'Pantalla',v:'14" FHD Táctil 360°'},{l:'Lápiz',v:'Compatible'},{l:'Sistema',v:'Windows 11'}]
+      },
+      {
+        name: 'HP Pavilion 15', price: 21500, priceOld: null,
+        img: 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6505/6505042_sd.jpg',
+        icon: '⚡', bg: '#cce0f5',
+        stars: '★★★★★', reviews: '145 reseñas',
+        tags: [{t:'Popular',c:'best'}],
+        desc: 'La opción más popular entre estudiantes universitarios. Excelente relación calidad-precio con todo lo que necesitas para el día a día académico.',
+        thumbs: ['https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6505/6505042_sd.jpg'],
+        specs: [{l:'Procesador',v:'Intel Core i5'},{l:'RAM',v:'8 GB DDR4'},{l:'Almacenamiento',v:'SSD 256 GB'},{l:'Pantalla',v:'15.6" Full HD'},{l:'Batería',v:'Hasta 9 horas'},{l:'Sistema',v:'Windows 11 Home'}]
+      },
+      {
+        name: 'Dell Inspiron 14', price: 42000, priceOld: null,
+        img: 'https://pisces.bbystatic.com/image2/BestBuy_US/images/products/295db317-6cf1-4f53-a99a-c0610221ba8b.jpg',
+        icon: '🔋', bg: '#d4eaf8',
+        stars: '★★★★★', reviews: '88 reseñas',
+        tags: [{t:'Nuevo',c:'new'}],
+        desc: 'Diseñada para estudiantes que pasan todo el día fuera. Con batería de hasta 12 horas y almacenamiento de 1 TB, nunca te quedarás sin espacio ni sin energía.',
+        thumbs: ['https://pisces.bbystatic.com/image2/BestBuy_US/images/products/295db317-6cf1-4f53-a99a-c0610221ba8b.jpg'],
+        specs: [{l:'Procesador',v:'Intel Core i7'},{l:'RAM',v:'16 GB DDR4'},{l:'Almacenamiento',v:'SSD 1 TB'},{l:'Pantalla',v:'14" FHD Anti-reflejo'},{l:'Batería',v:'Hasta 12 horas'},{l:'Sistema',v:'Windows 11'}]
+      },
+      {
+        name: 'MacBook Pro 14"', price: 95000, priceOld: 108000,
+        img: 'https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m3-max-pro-spaceblack-202402?wid=1144&hei=1144&fmt=jpeg&qlt=90',
+        icon: '🎨', bg: '#c8d8f4',
+        stars: '★★★★★', reviews: '302 reseñas',
+        tags: [{t:'Diseño',c:'def'},{t:'Oferta',c:'sale'}],
+        desc: 'La herramienta definitiva para estudiantes de diseño, arquitectura y producción audiovisual. El chip M3 Pro ofrece un rendimiento sin igual en exportación, renderizado y edición en tiempo real.',
+        thumbs: ['https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/refurb-mbp14-m3-max-pro-spaceblack-202402?wid=1144&hei=1144&fmt=jpeg&qlt=90'],
+        specs: [{l:'Chip',v:'Apple M3 Pro'},{l:'RAM',v:'18 GB unificada'},{l:'Almacenamiento',v:'SSD 512 GB'},{l:'Pantalla',v:'14.2" OLED ProMotion'},{l:'Batería',v:'Hasta 22 horas'},{l:'Sistema',v:'macOS Sequoia'}]
+      }
+    ];
+
+    let currentProduct = null;
+    let modalQty = 1;
+    let modalWished = false;
+
+    /* ── MODAL ── */
+    function openModal(id) {
+      const p = PRODUCTS[id];
+      currentProduct = p;
+      modalQty = 1;
+      modalWished = false;
+
+      // populate main image
+      const mainImgEl = document.getElementById('modalMainImg');
+      mainImgEl.style.background = p.bg;
+      if (p.img) {
+        mainImgEl.innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;padding:8px;">`;
+      } else {
+        mainImgEl.textContent = p.icon;
+      }
+      document.getElementById('modalName').textContent = p.name;
+      document.getElementById('modalStars').textContent = p.stars;
+      document.getElementById('modalReviews').textContent = '(' + p.reviews + ')';
+      document.getElementById('modalPrice').textContent = '$' + p.price.toLocaleString();
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalQty').textContent = '1';
+
+      const priceOldEl = document.getElementById('modalPriceOld');
+      priceOldEl.textContent = p.priceOld ? '$' + p.priceOld.toLocaleString() : '';
+
+      // tags
+      document.getElementById('modalTags').innerHTML = p.tags.map(t =>
+        `<span class="modal-tag ${t.c}">${t.t}</span>`).join('');
+
+      // thumbs - support both image URLs and emojis
+      document.getElementById('modalThumbs').innerHTML = p.thumbs.map((thumb, i) => {
+        const isUrl = thumb.startsWith('http');
+        const content = isUrl ? `<img src="${thumb}" alt="" style="width:100%;height:100%;object-fit:contain;">` : thumb;
+        return `<div class="modal-thumb ${i===0?'active':''}" onclick="setThumbContent(this, '${isUrl ? thumb : ''}', '${isUrl ? '' : thumb}')">${content}</div>`;
+      }).join('');
+
+      // specs
+      document.getElementById('modalSpecs').innerHTML = p.specs.map(s =>
+        `<div class="spec-item"><div class="spec-label">${s.l}</div><div class="spec-value">${s.v}</div></div>`
+      ).join('');
+
+      // reset buttons
+      const cartBtn = document.getElementById('btnModalCart');
+      cartBtn.textContent = '🛒 Agregar al carrito';
+      cartBtn.classList.remove('added');
+      const wishBtn = document.getElementById('btnModalWish');
+      wishBtn.textContent = '♡';
+      wishBtn.classList.remove('liked');
+
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    function setThumb(el, icon) {
+      document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('modalMainImg').textContent = icon;
+    }
+
+    function setThumbContent(el, imgUrl, emoji) {
+      document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const mainImgEl = document.getElementById('modalMainImg');
+      if (imgUrl) {
+        mainImgEl.innerHTML = `<img src="${imgUrl}" alt="" style="width:100%;height:100%;object-fit:contain;padding:8px;">`;
+      } else {
+        mainImgEl.textContent = emoji;
+      }
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modalQty').textContent = modalQty;
+    }
+
+    function addModalToCart() {
+      if (!currentProduct) return;
+      const p = currentProduct;
+      const name = p.name;
+      if (cart[name]) cart[name].qty += modalQty;
+      else cart[name] = { name, price: p.price, icon: p.icon, bg: 'p1', qty: modalQty };
+      saveCart();
+      renderCart();
+      showToast('✅ ' + modalQty + 'x "' + name + '" agregado al carrito');
+      const btn = document.getElementById('btnModalCart');
+      btn.textContent = '✓ Agregado';
+      btn.classList.add('added');
+      setTimeout(() => { btn.textContent = '🛒 Agregar al carrito'; btn.classList.remove('added'); }, 1400);
+    }
+
+    function toggleModalWish() {
+      modalWished = !modalWished;
+      const btn = document.getElementById('btnModalWish');
+      btn.textContent = modalWished ? '♥' : '♡';
+      btn.classList.toggle('liked', modalWished);
+      showToast(modalWished ? '❤️ "' + currentProduct.name + '" guardado en favoritos' : '💔 Eliminado de favoritos');
+    }
+
+    /* ── WISHLIST (card) ── */
+    function toggleWish(btn, name) {
+      const liked = btn.classList.toggle('liked');
+      btn.textContent = liked ? '♥' : '♡';
+      showToast(liked ? '❤️ "' + name + '" guardado en favoritos' : '💔 "' + name + '" eliminado de favoritos');
+    }
+
+    /* ── FILTERS ── */
+    let activeFilter = 'all';
+    document.getElementById('filterChips').addEventListener('click', e => {
+      const chip = e.target.closest('.chip'); if (!chip) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active'); activeFilter = chip.dataset.filter;
+      applyFiltersAndSort();
+    });
+    document.getElementById('sortSelect').addEventListener('change', applyFiltersAndSort);
+
+    function applyFiltersAndSort() {
+      const sortVal = document.getElementById('sortSelect').value;
+      const cards = [...document.querySelectorAll('.prod-card')];
+      cards.forEach(card => {
+        const f = card.dataset.filter || '';
+        card.classList.toggle('hidden', activeFilter !== 'all' && !f.includes(activeFilter));
+      });
+      const grid = document.getElementById('prodGrid');
+      const visible = cards.filter(c => !c.classList.contains('hidden'));
+      const hidden  = cards.filter(c =>  c.classList.contains('hidden'));
+      if (sortVal === 'price-asc')  visible.sort((a,b) => +a.dataset.price - +b.dataset.price);
+      if (sortVal === 'price-desc') visible.sort((a,b) => +b.dataset.price - +a.dataset.price);
+      if (sortVal === 'rating')     visible.sort((a,b) => +b.dataset.rating - +a.dataset.rating);
+      [...visible, ...hidden].forEach(c => grid.appendChild(c));
+      document.getElementById('visibleCount').textContent = visible.length;
+      let noRes = grid.querySelector('.no-results');
+      if (visible.length === 0) {
+        if (!noRes) { noRes = document.createElement('div'); noRes.className = 'no-results'; noRes.innerHTML = '<div class="icon">🔍</div>No hay productos con ese filtro.'; grid.appendChild(noRes); }
+      } else if (noRes) noRes.remove();
+    }
+
+    /* ESC to close modal */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+  </script>
+  <script src="global.js"></script>
+</body>
+</html>

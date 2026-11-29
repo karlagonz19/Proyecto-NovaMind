@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaMind – Pagar</title>
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="laptop.css">
+  <style>
+    .checkout-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 2rem;
+    }
+
+    .checkout-section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .checkout-section h2 {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      color: #1f2937;
+      border-bottom: 2px solid #f3f4f6;
+      padding-bottom: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-item-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .summary-item-info {
+      flex: 1;
+      margin-left: 1rem;
+    }
+
+    .summary-item-name {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .summary-item-qty {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .summary-item-price {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      color: #4b5563;
+    }
+
+    .totals-row.grand-total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      border-top: 2px solid #f3f4f6;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 1rem;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1.5rem;
+    }
+
+    .btn-pay:hover {
+      background: #1d4ed8;
+    }
+
+    /* Layout para pantallas pequeñas */
+    @media (max-width: 768px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV (simplificado para checkout) -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="NovaMind logo.png" alt="logo" class="icon.logo" width="80px">
+      </div>
+      <a href="Untitled-1.html" class="nav-link-brand">
+        <span class="nav-brand">Nova<span>Mind</span></span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="laptop.html">← Volver a la tienda</a>
+    </div>
+  </nav>
+
+  <div class="checkout-container">
+    <!-- Formulario de Pedido -->
+    <div class="checkout-section">
+      <h2>Datos del Cliente</h2>
+      <form id="checkoutForm">
+        <!-- Solo pedimos Nombre y Método de Pago -->
+
+        <div class="form-group">
+          <label for="nombreCliente">Nombre Completo</label>
+          <input type="text" id="nombreCliente" required placeholder="Tu nombre">
+        </div>
+
+        <div class="form-group">
+          <label for="cedulaCliente">Cédula</label>
+          <input type="text" id="cedulaCliente" required placeholder="000-0000000-0">
+        </div>
+
+        <div class="form-group">
+          <label for="idCiudad">Ciudad</label>
+          <select id="idCiudad" required>
+            <option value="">Selecciona una ciudad</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="idSector">Sector</label>
+          <select id="idSector" required disabled>
+            <option value="">Selecciona un sector</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="metodoPago">Método de Pago</label>
+          <select id="metodoPago" required>
+            <option value="1">Tarjeta de Crédito</option>
+            <option value="2">Transferencia Bancaria</option>
+            <option value="3">Efectivo al recibir</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <!-- Resumen del Pedido -->
+    <div class="checkout-section">
+      <h2>Resumen de Compra</h2>
+      <div id="orderItems">
+        <!-- Productos se cargarán aquí por JS -->
+      </div>
+
+      <div class="totals-row">
+        <span>Subtotal</span>
+        <span id="orderSubtotal">$0 DOP</span>
+      </div>
+      <div class="totals-row">
+        <span>ITBIS (18%)</span>
+        <span id="orderTax">$0 DOP</span>
+      </div>
+      <div class="totals-row grand-total">
+        <span>Total a Pagar</span>
+        <span id="orderTotal">$0 DOP</span>
+      </div>
+
+      <button class="btn-pay" id="btnConfirmar" onclick="procesarPago()">Confirmar y Pagar</button>
+    </div>
+  </div>
+
+  <script>
+    const bgMap = { p1: '#d4eaf8', p2: '#dde8f8', p3: '#c8d8f4', p4: '#b8d8f0', p5: '#e0f0f8', p6: '#cce0f5' };
+
+    // Cargar carrito de localStorage
+    let cart = JSON.parse(localStorage.getItem('novamind_cart')) || {};
+
+    // Cargar usuario logueado
+    let currentUser = JSON.parse(localStorage.getItem('novaMindUser'));
+
+    function renderCheckout() {
+      if (!currentUser) {
+        alert('Debes iniciar sesión para realizar la compra.');
+        window.location.href = 'sesion.html';
+        return;
+      }
+
+      // Autocompletar y bloquear el campo de nombre con los datos del usuario
+      const nombreInput = document.getElementById('nombreCliente');
+      if (nombreInput) {
+        nombreInput.value = currentUser.nombre;
+        nombreInput.readOnly = true;
+      }
+
+      cargarUbicaciones(); // Cargar ciudades y sectores
+
+      const items = Object.values(cart);
+      const itemsEl = document.getElementById('orderItems');
+
+      if (items.length === 0) {
+        itemsEl.innerHTML = '<p>Tu carrito está vacío.</p>';
+        document.getElementById('btnConfirmar').disabled = true;
+        return;
+      }
+
+      let subtotal = 0;
+      itemsEl.innerHTML = items.map(i => {
+        subtotal += (i.price * i.qty);
+        return `
+        <div class="summary-item">
+          <div class="summary-item-img" style="background:${bgMap[i.bg] || '#d4eaf8'}">${i.icon}</div>
+          <div class="summary-item-info">
+            <div class="summary-item-name">${i.name}</div>
+            <div class="summary-item-qty">Cant: ${i.qty}</div>
+          </div>
+          <div class="summary-item-price">$${(i.price * i.qty).toLocaleString()} DOP</div>
+        </div>`;
+      }).join('');
+
+      // Calcular ITBIS (18%)
+      const itbis = subtotal * 0.18;
+      const total = subtotal + itbis;
+
+      document.getElementById('orderSubtotal').textContent = '$' + subtotal.toLocaleString() + ' DOP';
+      document.getElementById('orderTax').textContent = '$' + itbis.toLocaleString() + ' DOP';
+      document.getElementById('orderTotal').textContent = '$' + total.toLocaleString() + ' DOP';
+    }
+
+    let todosLosSectores = [];
+
+    async function cargarUbicaciones() {
+      try {
+        const resCiudades = await fetch('http://127.0.0.1:3000/api/ciudades');
+        const ciudades = await resCiudades.json();
+        
+        const resSectores = await fetch('http://127.0.0.1:3000/api/sectores');
+        todosLosSectores = await resSectores.json();
+
+        const selectCiudad = document.getElementById('idCiudad');
+        ciudades.forEach(c => {
+          const option = document.createElement('option');
+          option.value = c.ID_Ciudad;
+          option.textContent = c.Nombre;
+          selectCiudad.appendChild(option);
+        });
+
+        selectCiudad.addEventListener('change', (e) => {
+          const idCiudadSeleccionada = e.target.value;
+          const selectSector = document.getElementById('idSector');
+          selectSector.innerHTML = '<option value="">Selecciona un sector</option>';
+          
+          if (idCiudadSeleccionada) {
+            selectSector.disabled = false;
+            const sectoresFiltrados = todosLosSectores.filter(s => s.ID_Ciudad == idCiudadSeleccionada);
+            sectoresFiltrados.forEach(s => {
+              const option = document.createElement('option');
+              option.value = s.ID_Sector;
+              option.textContent = s.NombreSector;
+              selectSector.appendChild(option);
+            });
+          } else {
+            selectSector.disabled = true;
+          }
+        });
+
+      } catch (err) {
+        console.error("Error cargando ubicaciones:", err);
+      }
+    }
+
+    // Procesar el pago y enviarlo a SQL Server a través del backend Node.js
+    async function procesarPago() {
+      const idMetodoPago = document.getElementById('metodoPago').value;
+      const idCiudad = document.getElementById('idCiudad').value;
+      const idSector = document.getElementById('idSector').value;
+      const cedula = document.getElementById('cedulaCliente').value;
+
+      if (!idCiudad || !idSector) {
+        alert("Por favor selecciona tu Ciudad y Sector para el envío.");
+        return;
+      }
+
+      if (!cedula) {
+        alert("Por favor ingresa tu Cédula.");
+        return;
+      }
+
+      const items = Object.values(cart);
+      if (items.length === 0) return;
+
+      const btn = document.getElementById('btnConfirmar');
+      btn.textContent = 'Procesando...';
+      btn.disabled = true;
+
+      // Datos para la tabla Pedido y Detalle_Pedido
+      const payload = {
+        ID_Cliente: currentUser.id_usuario || currentUser.id, // ID del usuario logueado
+        ID_Metodo_Pago: parseInt(idMetodoPago),
+        ID_Ciudad: parseInt(idCiudad),
+        ID_Sector: parseInt(idSector),
+        Cedula: cedula,
+        Estado_Pedido: 'Facturado',
+        items: items // <-- Enviamos los productos del carrito al servidor
+      };
+
+      try {
+        // Enviar al Backend de Node.js
+        const response = await fetch('http://127.0.0.1:3000/api/pedido', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          alert('¡Compra realizada con éxito! La orden se ha guardado en la base de datos.');
+          // Vaciar el carrito
+          localStorage.removeItem('novamind_cart');
+          window.location.href = 'laptop.html'; // volver a la tienda
+        } else {
+          throw new Error('Error al guardar la orden.');
+        }
+      } catch (error) {
+        console.error(error);
+        alert('Hubo un error conectando con el servidor. ¿El servidor Node.js está encendido?');
+        btn.textContent = 'Confirmar y Pagar';
+        btn.disabled = false;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', renderCheckout);
+  </script>
+  <script src="global.js"></script>
+</body>
+
+</html>

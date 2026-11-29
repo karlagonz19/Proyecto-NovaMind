@@ -1,0 +1,658 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMind — Tecnología para estudiantes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+    :root {
+      --nm-dark: #1a2e6e;
+      --nm-mid: #2a4ab5;
+      --nm-bright: #3a8fd4;
+      --nm-light: #7abce8;
+      --nm-pale: #d4eaf8;
+      --nm-white: #ffffff;
+      --nm-gray: #f4f7fc;
+      --nm-text: #1a2e6e;
+      --nm-muted: #5a7aaa;
+    }
+
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--nm-text);
+      background: var(--nm-white);
+    }
+
+
+    /* ── NAV ── */
+    nav {
+      background: var(--nm-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--nm-bright);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { display: block; }
+    .nav-brand { color: white; font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
+    .nav-brand span { color: var(--nm-light); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: white; }
+    .btn-nav {
+      background: var(--nm-bright);
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-nav:hover { background: #2f7fbf; }
+
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--nm-dark) 0%, var(--nm-mid) 60%, var(--nm-bright) 100%);
+      padding: 5rem 2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      color: var(--nm-pale);
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      letter-spacing: 0.3px;
+    }
+    .hero h1 {
+      color: white;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--nm-light); }
+    .hero p {
+      color: rgba(255,255,255,0.8);
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 1.75rem;
+      max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: white;
+      color: var(--nm-dark);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.8); }
+    .hero-visual {
+      flex: 0 0 270px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 16px 18px;
+      color: white;
+    }
+    .stat-card .num {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--nm-pale);
+    }
+    .stat-card .lbl {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 3px;
+    }
+
+
+    /* ── SECTION BASE ── */
+    .section { padding: 3.5rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 2.25rem; }
+    .section-header h2 {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--nm-dark);
+      margin-bottom: 0.5rem;
+    }
+    .section-header p { color: var(--nm-muted); font-size: 14px; }
+
+
+    /* ── CATEGORIES ── */
+    .cats { background: var(--nm-gray); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+    }
+    .cat-card {
+      background: white;
+      border: 0.5px solid rgba(26,46,110,0.12);
+      border-radius: 12px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .cat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(26,46,110,0.1);
+    }
+    .cat-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 22px;
+    }
+    .cat-icon.c1 { background: var(--nm-pale); }
+    .cat-icon.c2 { background: #dde8f8; }
+    .cat-icon.c3 { background: #c8d8f4; }
+    .cat-card h3 { font-size: 13px; font-weight: 600; color: var(--nm-dark); }
+    .cat-card span { font-size: 11px; color: var(--nm-muted); }
+
+
+    /* ── PRODUCTS ── */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+    .prod-card {
+      background: white;
+      border: 0.5px solid rgba(26,46,110,0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .prod-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(26,46,110,0.13);
+    }
+    .prod-img {
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+    }
+    .prod-img.p1 { background: var(--nm-pale); }
+    .prod-img.p2 { background: #dde8f8; }
+    .prod-img.p3 { background: #c8d8f4; }
+    .prod-img.p4 { background: #b8d8f0; }
+    .prod-body { padding: 16px 16px 14px; }
+    .prod-tag {
+      display: inline-block;
+      background: var(--nm-pale);
+      color: var(--nm-mid);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .prod-tag.new { background: #d4f0e4; color: #0a6e3e; }
+    .prod-tag.sale { background: #fde8d4; color: #b05a10; }
+    .prod-body h3 { font-size: 14px; font-weight: 600; color: var(--nm-dark); margin-bottom: 5px; }
+    .prod-body p { font-size: 12px; color: var(--nm-muted); line-height: 1.6; margin-bottom: 12px; }
+    .prod-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 17px; font-weight: 600; color: var(--nm-mid); }
+    .price span { font-size: 11px; color: var(--nm-muted); font-weight: 400; }
+    .btn-add {
+      background: var(--nm-bright);
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: #2f7fbf; }
+
+
+    /* ── FEATURES ── */
+    .feats { background: var(--nm-dark); }
+    .feats .section-header h2 { color: white; }
+    .feats .section-header p { color: rgba(255,255,255,0.55); }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .feat-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .feat-num {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--nm-light);
+      margin-bottom: 8px;
+    }
+    .feat-item h3 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 6px; }
+    .feat-item p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+
+    /* ── TESTIMONIALS ── */
+    .testi-bg { background: var(--nm-gray); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .testi-card {
+      background: white;
+      border: 0.5px solid rgba(26,46,110,0.12);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+    .stars { color: var(--nm-bright); font-size: 15px; margin-bottom: 10px; }
+    .testi-card p {
+      font-size: 13px;
+      color: var(--nm-muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 11px; }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600;
+      color: white; flex-shrink: 0;
+    }
+    .av1 { background: var(--nm-mid); }
+    .av2 { background: var(--nm-bright); }
+    .av3 { background: var(--nm-dark); }
+    .testi-author .name { font-size: 13px; font-weight: 600; color: var(--nm-dark); }
+    .testi-author .role { font-size: 11px; color: var(--nm-muted); }
+
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: linear-gradient(135deg, var(--nm-mid), var(--nm-bright));
+      padding: 3.5rem 2rem;
+      text-align: center;
+    }
+    .newsletter h2 { color: white; font-size: 24px; font-weight: 600; margin-bottom: 0.5rem; }
+    .newsletter p { color: rgba(255,255,255,0.8); font-size: 14px; margin-bottom: 1.75rem; }
+    .nl-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .nl-input {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 14px;
+      width: 300px;
+      background: white;
+      color: var(--nm-dark);
+      outline: none;
+    }
+    .btn-nl {
+      background: var(--nm-dark);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-nl:hover { opacity: 0.85; }
+
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1c4a;
+      color: rgba(255,255,255,0.6);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    footer .f-brand {
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    footer .f-brand span { color: var(--nm-light); }
+    footer .f-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 1.2rem;
+    }
+    footer .f-links { display: flex; gap: 1.75rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    footer .f-links a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+    footer .f-links a:hover { color: white; }
+    footer .f-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.25rem; }
+      .hero h1 { font-size: 26px; }
+      .hero-visual { flex: 0 0 100%; flex-direction: row; }
+      .stat-card { flex: 1; }
+      .section { padding: 2.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="IMAGENES/NovaMind logo(5)">
+          <rect x="2" y="11" width="18" height="8" rx="2" fill="white" opacity="0.9"/>
+          <rect x="5" y="3" width="12" height="10" rx="1.5" fill="white" opacity="0.6"/>
+          <rect x="7.5" y="5" width="7" height="6" rx="0.5" fill="#3a8fd4"/>
+        </svg>
+      </div>
+      <span class="nav-brand">Nova<span>Mind</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Productos</a>
+      <a href="#">Categorías</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Nosotros</a>
+    </div>
+    <button class="btn-nav">Mi cuenta</button>
+  </nav>
+
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">✦ Tecnología para estudiantes</div>
+      <h1>Equípate para<br><span>aprender más lejos</span></h1>
+      <p>Laptops, tablets, accesorios y recursos digitales diseñados para impulsar tu rendimiento académico.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Ver catálogo</button>
+        <button class="btn-outline">Conoce más</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card">
+        <div class="num">+12,000</div>
+        <div class="lbl">Estudiantes equipados</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">+350</div>
+        <div class="lbl">Productos disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">4.9 ★</div>
+        <div class="lbl">Calificación promedio</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CATEGORIES ── -->
+  <section class="section cats">
+    <div class="section-header">
+      <h2>Explora por categoría</h2>
+      <p>Todo lo que necesitas para tu vida académica en un solo lugar</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon c1">💻</div>
+        <h3>Laptops</h3>
+        <span>48 productos</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon c2">📱</div>
+        <h3>Tablets</h3>
+        <span>32 productos</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon c3">🎧</div>
+        <h3>Audio</h3>
+        <span>27 productos</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon c1">⌨️</div>
+        <h3>Periféricos</h3>
+        <span>61 productos</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon c2">📚</div>
+        <h3>Software</h3>
+        <span>19 productos</span>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon c3">🎒</div>
+        <h3>Accesorios</h3>
+        <span>84 productos</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── PRODUCTS ── -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Productos destacados</h2>
+      <p>Selección especial para el ciclo escolar</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img p1">💻</div>
+        <div class="prod-body">
+          <span class="prod-tag new">Nuevo</span>
+          <h3>Laptop Académica Pro</h3>
+          <p>Intel i5, 8GB RAM, SSD 256GB. Ideal para largas jornadas de estudio.</p>
+          <div class="prod-footer">
+            <div class="price">$24,990 <span>DOP</span></div>
+            <button class="btn-add">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img p2">📱</div>
+        <div class="prod-body">
+          <span class="prod-tag">Popular</span>
+          <h3>Tablet Estudio Plus</h3>
+          <p>Pantalla 10.5", lápiz digital incluido. Perfecta para tomar apuntes.</p>
+          <div class="prod-footer">
+            <div class="price">$12,500 <span>DOP</span></div>
+            <button class="btn-add">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img p3">🎧</div>
+        <div class="prod-body">
+          <span class="prod-tag sale">Oferta</span>
+          <h3>Audífonos Focus</h3>
+          <p>Cancelación de ruido activa. Concentración total en clase o biblioteca.</p>
+          <div class="prod-footer">
+            <div class="price">$4,200 <span>DOP</span></div>
+            <button class="btn-add">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img p4">⌨️</div>
+        <div class="prod-body">
+          <span class="prod-tag new">Nuevo</span>
+          <h3>Kit Escritorio Smart</h3>
+          <p>Teclado + mouse inalámbrico. Ergonómico para sesiones largas.</p>
+          <div class="prod-footer">
+            <div class="price">$3,800 <span>DOP</span></div>
+            <button class="btn-add">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── FEATURES ── -->
+  <section class="section feats">
+    <div class="section-header">
+      <h2>¿Por qué NovaMind?</h2>
+      <p>Nos especializamos en estudiantes, no solo en tecnología</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-item">
+        <div class="feat-num">01</div>
+        <h3>Financiamiento estudiantil</h3>
+        <p>Planes de pago flexibles adaptados al calendario académico.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-num">02</div>
+        <h3>Garantía extendida</h3>
+        <p>2 años de garantía en todos los equipos principales.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-num">03</div>
+        <h3>Soporte técnico</h3>
+        <p>Asistencia 24/7 durante períodos de exámenes y entregas.</p>
+      </div>
+      <div class="feat-item">
+        <div class="feat-num">04</div>
+        <h3>Envío a campus</h3>
+        <p>Entrega directa en más de 20 universidades del país.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="section testi-bg">
+    <div class="section-header">
+      <h2>Lo que dicen los estudiantes</h2>
+      <p>Más de 12,000 estudiantes ya confían en NovaMind</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Mi laptop llegó al día siguiente y el plan de pagos me salvó el semestre. El servicio es increíble."</p>
+        <div class="testi-author">
+          <div class="avatar av1">MA</div>
+          <div>
+            <div class="name">María Altagracia</div>
+            <div class="role">Ingeniería, PUCMM</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Los audífonos con cancelación de ruido cambiaron cómo estudio. Me concentro mucho mejor en la biblioteca."</p>
+        <div class="testi-author">
+          <div class="avatar av2">JR</div>
+          <div>
+            <div class="name">Juan Rodríguez</div>
+            <div class="role">Medicina, UNPHU</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Excelente relación calidad-precio. La tablet con lápiz digital es perfecta para mis clases de diseño."</p>
+        <div class="testi-author">
+          <div class="avatar av3">SC</div>
+          <div>
+            <div class="name">Sofía Cruz</div>
+            <div class="role">Diseño Gráfico, APEC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="newsletter">
+    <h2>Recibe ofertas exclusivas para estudiantes</h2>
+    <p>Suscríbete y obtén 10% de descuento en tu primera compra</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="tucorreo@universidad.edu.do" />
+      <button class="btn-nl">Suscribirme</button>
+    </div>
+  </section>
+
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="f-brand">Nova<span>Mind</span></div>
+    <div class="f-sub">Tecnología para estudiantes</div>
+    <div class="f-links">
+      <a href="#">Productos</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Soporte</a>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Términos de uso</a>
+    </div>
+    <div class="f-copy">© 2026 NovaMind. Todos los derechos reservados.</div>
+  </footer>
+
+
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jaydelin Paulino Hernández & Karla Gonzalez Rodriguez">
+  <meta name="description" content="NovaMind – Tablets para Estudiantes">
+  <title>NovaMind | Tienda Tecnológica</title>
+              <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="Tablets.css">
+</head>
+<body>
+
+  <!-- CART -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>🛒 Mi carrito</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>Tu carrito está vacío</div></div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span class="cart-total-label">Total estimado</span>
+        <span class="cart-total-price" id="cartTotal">$0 DOP</span>
+      </div>
+      <button class="btn-checkout" onclick="showToast('¡Procesando tu pedido! 🎉')">Ir a pagar</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="NovaMind logo.png" alt="NovaMind" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+       <a href="index.html" class="nav-link-brand">
+    <span class="nav-brand">Nova<span>Mind</span></span>
+</a>
+    </div>
+    <div class="nav-links">
+      <a href="Productos.html" class="active">Productos</a>
+      <a href="Categorias.html">Categorías</a>
+      <a href="Nosotros.html">Nosotros</a>
+    </div>
+    <div class="nav-right">
+      <button class="cart-nav-btn" onclick="openCart()">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+     <div class="container-user"> 
+<a href="sesion.html"><img src="NovaMind logo.png" alt="Usuario" class="user-icon"></a>
+						</div>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Inicio</a><span>›</span>
+        <a href="Productos.html">Productos</a><span>›</span>
+        <span class="current">Tablets</span>
+      </div>
+      <h1>📱 Tablets para <span>estudiantes</span></h1>
+      <p>Toma apuntes, lee libros digitales y asiste a clases en línea con la tablet perfecta para tu carrera. Ligereza y potencia en tus manos.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><div class="dot"></div> <span id="totalCount">8</span> productos disponibles</div>
+        <div class="hero-meta-item"><div class="dot"></div> Lápiz digital incluido en selección</div>
+        <div class="hero-meta-item"><div class="dot"></div> Garantía 2 años incluida</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <span class="filter-label">Filtrar:</span>
+    <div class="filter-chips" id="filterChips">
+      <div class="chip active" data-filter="all">Todos</div>
+      <div class="chip" data-filter="economica">Menos de $10,000</div>
+      <div class="chip" data-filter="lapiz">Con lápiz</div>
+      <div class="chip" data-filter="android">Android</div>
+      <div class="chip" data-filter="apple">Apple</div>
+      <div class="chip" data-filter="oferta">Oferta</div>
+    </div>
+    <div class="filter-sort">
+      <select id="sortSelect">
+        <option value="default">Ordenar: Relevancia</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+        <option value="rating">Mejor calificados</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div style="padding:1.5rem 2rem 0">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h3>✏️ ¡Lleva tu lápiz digital incluido!</h3>
+        <p>Selección de tablets con lápiz digital incluido para tus apuntes y clases de diseño.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOG -->
+  <div class="catalog-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Marca</div>
+        <div class="sidebar-option"><input type="checkbox" id="sapple" checked><label for="sapple">Apple</label><span class="count">3</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="ssamsung"><label for="ssamsung">Samsung</label><span class="count">3</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="slenovotab"><label for="slenovotab">Lenovo</label><span class="count">1</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="sxiaomi"><label for="sxiaomi">Xiaomi</label><span class="count">1</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Precio (DOP)</div>
+        <div class="price-range">
+          <input type="number" value="3000"><span>–</span><input type="number" value="80000">
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Tamaño de pantalla</div>
+        <div class="sidebar-option"><input type="checkbox" id="t8"><label for="t8">Hasta 9"</label><span class="count">2</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="t10" checked><label for="t10">10" – 11"</label><span class="count">4</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="t12"><label for="t12">12" o más</label><span class="count">2</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Características</div>
+        <div class="sidebar-option"><input type="checkbox" id="clapiz"><label for="clapiz">Lápiz digital</label><span class="count">5</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="cteclado"><label for="cteclado">Teclado compatible</label><span class="count">4</span></div>
+        <div class="sidebar-option"><input type="checkbox" id="c5g"><label for="c5g">Conectividad 5G</label><span class="count">2</span></div>
+      </div>
+    </aside>
+
+    <main class="prod-area">
+      <div class="prod-area-header">
+        <div class="result-count">Mostrando <strong id="visibleCount">8</strong> productos</div>
+      </div>
+      <div class="prod-grid" id="prodGrid">
+
+        <!-- 1 -->
+        <div class="prod-card" data-filter="apple lapiz" data-price="28500" data-rating="5">
+          <div class="prod-img p1">
+            <img src="https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111840_ipad-10gen-portimage.png" alt="iPad 10ma Generación" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'iPad 10ma Generación')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag new">Nuevo</span><span class="prod-tag best">Más vendido</span></div>
+            <h3>iPad 10ma Generación</h3>
+            <div class="prod-specs">A14 Bionic · 64 GB · 10.9" Liquid Retina · WiFi</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(204 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$28,500 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'iPad 10ma Generación',28500,'📱','p1')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="prod-card" data-filter="apple lapiz oferta" data-price="52000" data-rating="5">
+          <div class="prod-img p2">
+            <img src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/ipad-air-11-inch-m2.png" alt="iPad Air M2" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'iPad Air M2')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag sale">Oferta</span><span class="prod-tag">Lápiz incl.</span></div>
+            <h3>iPad Air M2</h3>
+            <div class="prod-specs">Apple M2 · 128 GB · 11" Liquid Retina · Apple Pencil Pro</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(178 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$52,000 <span class="dop">DOP</span> <span class="price-old">$59,000</span></div>
+              <button class="btn-add" onclick="addToCart(this,'iPad Air M2',52000,'🍎','p2')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="prod-card" data-filter="apple lapiz" data-price="75000" data-rating="5">
+          <div class="prod-img p3">
+            <img src="https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/ipad-pro-11-inch-13-inch.png" alt="iPad Pro 11&quot; M4" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'iPad Pro 11&quot; M4')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag new">Nuevo</span></div>
+            <h3>iPad Pro 11" M4</h3>
+            <div class="prod-specs">Apple M4 · 256 GB · 11" OLED · Apple Pencil Pro incl.</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(311 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$75,000 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'iPad Pro 11 M4',75000,'✏️','p3')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="prod-card" data-filter="android lapiz" data-price="18500" data-rating="5">
+          <div class="prod-img p4">
+            <img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-tab-s6-lite-2024-1.jpg" alt="Samsung Galaxy Tab S6 Lite" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'Samsung Galaxy Tab S6 Lite')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag best">Popular</span><span class="prod-tag">Lápiz incl.</span></div>
+            <h3>Samsung Galaxy Tab S6 Lite</h3>
+            <div class="prod-specs">Exynos 1280 · 64 GB · 10.4" · S Pen incluido</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★★</span><span class="rating-count">(136 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$18,500 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Samsung Tab S6 Lite',18500,'🖊️','p4')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="prod-card" data-filter="android lapiz oferta" data-price="32000" data-rating="4">
+          <div class="prod-img p5">
+            <img src="https://fdn2.gsmarena.com/vv/pics/samsung/galaxy-tab-s9-1.jpg" alt="Samsung Galaxy Tab S9" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'Samsung Galaxy Tab S9')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag sale">Oferta</span></div>
+            <h3>Samsung Galaxy Tab S9</h3>
+            <div class="prod-specs">Snapdragon 8 Gen 2 · 128 GB · 11" AMOLED · S Pen</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★☆</span><span class="rating-count">(89 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$32,000 <span class="dop">DOP</span> <span class="price-old">$38,500</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Samsung Galaxy Tab S9',32000,'🌟','p5')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="prod-card" data-filter="android economica" data-price="8900" data-rating="4">
+          <div class="prod-img p6">
+            <img src="https://fdn2.gsmarena.com/vv/pics/samsung/samsung-galaxy-tab-a9-1.jpg" alt="Samsung Galaxy Tab A9" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'Samsung Galaxy Tab A9')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag new">Nuevo</span></div>
+            <h3>Samsung Galaxy Tab A9</h3>
+            <div class="prod-specs">Helio G99 · 64 GB · 8.7" · WiFi · Ideal para leer</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★☆</span><span class="rating-count">(72 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$8,900 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Samsung Galaxy Tab A9',8900,'📖','p6')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="prod-card" data-filter="android economica lapiz" data-price="9500" data-rating="4">
+          <div class="prod-img p7">
+            <img src="https://p1-ofp.static.pub/fes/cms/2022/08/01/xebuqjcm3zfcr1n7u6qucgsrt8apgj143698.png" alt="Lenovo Tab P11 Pro" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'Lenovo Tab P11 Pro')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag">Lápiz incl.</span></div>
+            <h3>Lenovo Tab P11 Pro</h3>
+            <div class="prod-specs">Snapdragon 870 · 128 GB · 11.5" OLED · Precision Pen</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★☆</span><span class="rating-count">(55 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$9,500 <span class="dop">DOP</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Lenovo Tab P11 Pro',9500,'🎨','p7')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="prod-card" data-filter="android economica oferta" data-price="6800" data-rating="4">
+          <div class="prod-img p8">
+            <img src="https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-pad-6/m/cda4f9fec80ca96adc485cde11a9ca3e.jpg" alt="Xiaomi Pad 6" loading="lazy">
+            <button class="wishlist-btn" onclick="toggleWish(this,'Xiaomi Pad 6')">♡</button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-tags"><span class="prod-tag sale">Oferta</span></div>
+            <h3>Xiaomi Pad 6</h3>
+            <div class="prod-specs">Snapdragon 870 · 128 GB · 11" 144Hz · Batería 8840mAh</div>
+            <div class="prod-rating"><span class="stars-sm">★★★★☆</span><span class="rating-count">(98 reseñas)</span></div>
+            <div class="prod-footer">
+              <div class="price">$6,800 <span class="dop">DOP</span> <span class="price-old">$8,200</span></div>
+              <button class="btn-add" onclick="addToCart(this,'Xiaomi Pad 6',6800,'⚡','p8')">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feat-strip-item"><div class="feat-strip-icon">✏️</div><div class="feat-strip-text"><div class="t">Lápiz digital</div><div class="s">Incluido en modelos seleccionados</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">🚚</div><div class="feat-strip-text"><div class="t">Envío a campus</div><div class="s">+20 universidades del país</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">💳</div><div class="feat-strip-text"><div class="t">Financiamiento fácil</div><div class="s">Cuotas sin interés</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">🛡️</div><div class="feat-strip-text"><div class="t">Garantía 2 años</div><div class="s">En todos los equipos</div></div></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-brand">Nova<span>Mind</span></div>
+    <div class="f-sub">Tecnología para estudiantes</div>
+    <div class="f-links">
+      <a href="Productos.html">Productos</a><a href="Nosotros.html">Nosotros</a><a href="#">Soporte</a>
+      <a href="#">Política de privacidad</a><a href="#">Términos de uso</a>
+    </div>
+    <div class="f-copy">© 2026 NovaMind. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    /* CART */
+    const cart = {};
+    const bgMap = { p1:'#d4eaf8', p2:'#dde8f8', p3:'#c8d8f4', p4:'#b8d8f0', p5:'#e0f0f8', p6:'#cce0f5', p7:'#d8e4f8', p8:'#e8f0fc' };
+
+    function openCart()  { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
+    function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+
+    function addToCart(btn, name, price, icon, bg) {
+      cart[name] ? cart[name].qty++ : (cart[name] = { name, price, icon, bg, qty: 1 });
+      renderCart();
+      showToast('✅ "' + name + '" agregado al carrito');
+      btn.textContent = '✓ Agregado';
+      btn.classList.add('added');
+      setTimeout(() => { btn.textContent = '+ Agregar'; btn.classList.remove('added'); }, 1300);
+    }
+
+    function changeQty(name, delta) {
+      if (!cart[name]) return;
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) delete cart[name];
+      renderCart();
+    }
+
+    function removeItem(name) { delete cart[name]; renderCart(); }
+
+    function renderCart() {
+      const items = Object.values(cart);
+      const totalQty = items.reduce((s, i) => s + i.qty, 0);
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = totalQty;
+      badge.classList.toggle('visible', totalQty > 0);
+
+      const itemsEl = document.getElementById('cartItems');
+      if (!items.length) {
+        itemsEl.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>Tu carrito está vacío</div></div>';
+        document.getElementById('cartTotal').textContent = '$0 DOP';
+        return;
+      }
+
+      itemsEl.innerHTML = items.map(i => `
+        <div class="cart-item">
+          <div class="cart-item-img" style="background:${bgMap[i.bg]||'#d4eaf8'}">${i.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-price">$${i.price.toLocaleString()} DOP</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="changeQty('${i.name}',-1)">−</button>
+              <span class="qty-num">${i.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${i.name}',1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeItem('${i.name}')">✕</button>
+        </div>
+      `).join('');
+
+      const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+      document.getElementById('cartTotal').textContent = '$' + total.toLocaleString() + ' DOP';
+    }
+
+    /* WISHLIST */
+    function toggleWish(btn, name) {
+      const liked = btn.classList.toggle('liked');
+      btn.textContent = liked ? '♥' : '♡';
+      showToast(liked ? '❤️ "' + name + '" guardado en favoritos' : '💔 "' + name + '" eliminado de favoritos');
+    }
+
+    /* FILTERS */
+    let activeFilter = 'all';
+
+    function activarFiltro(filtro) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      const chip = document.querySelector('[data-filter="' + filtro + '"]');
+      if (chip) chip.classList.add('active');
+      activeFilter = filtro;
+      applyFiltersAndSort();
+    }
+
+    document.getElementById('filterChips').addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFiltersAndSort();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', applyFiltersAndSort);
+
+    function applyFiltersAndSort() {
+      const sortVal = document.getElementById('sortSelect').value;
+      const cards = [...document.querySelectorAll('.prod-card')];
+
+      cards.forEach(card => {
+        const f = card.dataset.filter || '';
+        card.classList.toggle('hidden', activeFilter !== 'all' && !f.includes(activeFilter));
+      });
+
+      const grid = document.getElementById('prodGrid');
+      const visible = cards.filter(c => !c.classList.contains('hidden'));
+      const hidden  = cards.filter(c =>  c.classList.contains('hidden'));
+
+      if (sortVal === 'price-asc')  visible.sort((a,b) => +a.dataset.price - +b.dataset.price);
+      if (sortVal === 'price-desc') visible.sort((a,b) => +b.dataset.price - +a.dataset.price);
+      if (sortVal === 'rating')     visible.sort((a,b) => +b.dataset.rating - +a.dataset.rating);
+
+      [...visible, ...hidden].forEach(c => grid.appendChild(c));
+      document.getElementById('visibleCount').textContent = visible.length;
+
+      let noRes = grid.querySelector('.no-results');
+      if (visible.length === 0) {
+        if (!noRes) { noRes = document.createElement('div'); noRes.className = 'no-results'; noRes.innerHTML = '<div class="icon">🔍</div>No hay productos con ese filtro.'; grid.appendChild(noRes); }
+      } else if (noRes) noRes.remove();
+    }
+
+    /* TOAST */
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+  </script>
+  <script src="global.js"></script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jaydelin Paulino Hernández & Karla Gonzalez Rodriguez">
+  <title>NovaMind – Contáctanos</title>
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --nm-dark: #1a2e6e; --nm-mid: #2a4ab5; --nm-bright: #3a8fd4;
+      --nm-light: #7abce8; --nm-pale: #d4eaf8; --nm-white: #ffffff;
+      --nm-gray: #f4f7fc; --nm-text: #1a2e6e; --nm-muted: #5a7aaa;
+    }
+    body { font-family: system-ui, -apple-system, sans-serif; color: var(--nm-text); background: var(--nm-white); }
+
+    /* NAV */
+    nav { background: var(--nm-dark); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-icon { width: 38px; height: 38px; background: var(--nm-bright); border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+    .nav-brand { color: white; font-size: 19px; font-weight: 600; }
+    .nav-brand span { color: var(--nm-light); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,0.7); font-size: 14px; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: white; }
+    .btn-nav { background: var(--nm-bright); color: white; border: none; padding: 9px 20px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .btn-nav:hover { background: #2f7fbf; }
+    .container-user { display: flex; gap: 1rem; cursor: pointer; align-items: center; }
+
+    /* HERO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--nm-dark) 0%, var(--nm-mid) 60%, var(--nm-bright) 100%);
+      padding: 4rem 2rem 3.5rem;
+      text-align: center;
+    }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.14); color: var(--nm-pale); font-size: 12px; padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.2); }
+    .page-hero h1 { color: white; font-size: 34px; font-weight: 600; line-height: 1.25; margin-bottom: 0.75rem; }
+    .page-hero h1 span { color: var(--nm-light); }
+    .page-hero p { color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.75; max-width: 460px; margin: 0 auto; }
+
+    /* CONTACT LAYOUT */
+    .contact-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    /* ── INFO CARDS ── */
+    .info-col { display: flex; flex-direction: column; gap: 14px; }
+
+    .info-card {
+      background: white;
+      border: 1px solid rgba(26,46,110,0.1);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .info-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,46,110,0.09); }
+
+    .info-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .ic-blue  { background: #d4eaf8; }
+    .ic-mid   { background: #dde8f8; }
+    .ic-green { background: #d4f0e4; }
+    .ic-soft  { background: #f0e8f8; }
+
+    .info-text h3 { font-size: 12px; font-weight: 700; color: var(--nm-dark); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .info-text p  { font-size: 13px; color: var(--nm-muted); line-height: 1.6; }
+    .info-text a  { font-size: 13px; color: var(--nm-muted); text-decoration: none; display: block; line-height: 1.6; transition: color 0.2s; }
+    .info-text a:hover { color: var(--nm-bright); }
+
+    .horario { margin-top: 4px; }
+    .h-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; border-bottom: 1px solid rgba(26,46,110,0.06); }
+    .h-row:last-child { border: none; }
+    .h-row .dia  { font-weight: 600; color: var(--nm-dark); }
+    .h-row .hora { color: var(--nm-bright); font-weight: 500; }
+    .h-row .cerrado { color: #e05252; font-weight: 500; }
+
+    .promo-card {
+      background: linear-gradient(120deg, var(--nm-dark), var(--nm-mid));
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .promo-card .pc-icon { font-size: 24px; }
+    .promo-card h4 { color: white; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .promo-card p  { color: rgba(255,255,255,0.7); font-size: 12px; }
+
+    /* ── FORM ── */
+    .form-card {
+      background: white;
+      border: 1px solid rgba(26,46,110,0.1);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(26,46,110,0.07);
+    }
+    .form-card h2 { font-size: 20px; font-weight: 600; color: var(--nm-dark); margin-bottom: 4px; }
+    .form-sub { font-size: 13px; color: var(--nm-muted); margin-bottom: 1.75rem; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--nm-dark); margin-bottom: 5px; }
+    label .opt { font-weight: 400; color: var(--nm-muted); }
+
+    .inp-wrap { position: relative; }
+    .inp-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+    .inp-icon.top { top: 13px; transform: none; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select.fsel,
+    textarea {
+      width: 100%;
+      border: 1.5px solid rgba(26,46,110,0.16);
+      border-radius: 9px;
+      padding: 10px 12px 10px 36px;
+      font-size: 13px;
+      color: var(--nm-dark);
+      background: white;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea { resize: vertical; min-height: 110px; padding-top: 11px; line-height: 1.65; }
+    select.fsel { appearance: none; cursor: pointer; }
+    input:focus, textarea:focus, select.fsel:focus {
+      border-color: var(--nm-bright);
+      box-shadow: 0 0 0 3px rgba(58,143,212,0.11);
+    }
+    input.err, textarea.err { border-color: #e05252; }
+
+    .ferr { font-size: 11px; color: #e05252; margin-top: 3px; display: none; }
+    .ferr.show { display: block; }
+
+    .char-info { text-align: right; font-size: 11px; color: var(--nm-muted); margin-top: 3px; }
+    .char-info.warn { color: #f0a030; }
+
+    .btn-submit {
+      width: 100%; background: var(--nm-mid); color: white; border: none;
+      padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; margin-top: 0.4rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover { background: var(--nm-dark); }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { background: var(--nm-muted); cursor: not-allowed; }
+
+    /* SUCCESS */
+    .success-box { display: none; text-align: center; padding: 2.5rem 1rem; }
+    .success-box.show { display: block; }
+    .suc-icon { font-size: 54px; margin-bottom: 1rem; }
+    .success-box h3 { font-size: 20px; font-weight: 600; color: var(--nm-dark); margin-bottom: 8px; }
+    .success-box p { font-size: 13px; color: var(--nm-muted); line-height: 1.7; max-width: 340px; margin: 0 auto 1.5rem; }
+    .btn-again { background: none; border: 1.5px solid var(--nm-mid); color: var(--nm-mid); padding: 10px 24px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-again:hover { background: var(--nm-mid); color: white; }
+
+    /* FAQ */
+    .faq-section { background: var(--nm-gray); padding: 3.5rem 2rem; }
+    .faq-inner { max-width: 780px; margin: 0 auto; }
+    .sec-header { text-align: center; margin-bottom: 2rem; }
+    .sec-header h2 { font-size: 24px; font-weight: 600; color: var(--nm-dark); margin-bottom: 5px; }
+    .sec-header p { font-size: 13px; color: var(--nm-muted); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: white; border: 1px solid rgba(26,46,110,0.1); border-radius: 12px; overflow: hidden; }
+    .faq-q { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--nm-dark); transition: background 0.2s; user-select: none; gap: 1rem; }
+    .faq-q:hover { background: var(--nm-gray); }
+    .faq-arr { font-size: 11px; color: var(--nm-muted); transition: transform 0.25s; flex-shrink: 0; }
+    .faq-item.open .faq-arr { transform: rotate(180deg); }
+    .faq-a { font-size: 13px; color: var(--nm-muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s; padding: 0 1.2rem; }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 1.2rem 1rem; }
+
+    /* FOOTER */
+    footer { background: #0f1c4a; color: rgba(255,255,255,0.6); padding: 2.5rem 2rem; text-align: center; }
+    footer .f-brand { color: white; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    footer .f-brand span { color: var(--nm-light); }
+    footer .f-sub { font-size: 12px; color: rgba(255,255,255,0.38); margin-bottom: 1.2rem; }
+    footer .f-links { display: flex; gap: 1.75rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    footer .f-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+    footer .f-links a:hover { color: white; }
+    footer .f-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--nm-dark); color: white; padding: 10px 22px; border-radius: 30px; font-size: 13px; font-weight: 500; z-index: 400; transition: transform 0.3s; white-space: nowrap; pointer-events: none; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .page-hero { padding: 3rem 1.25rem 2.5rem; }
+      .page-hero h1 { font-size: 26px; }
+      .contact-wrap { padding: 2rem 1.25rem; }
+      .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+      .form-card { padding: 1.5rem 1.25rem; }
+      .faq-section { padding: 2.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="NovaMind logo.png" alt="NovaMind" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <span class="nav-brand">Nova<span>Mind</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="Productos.html">Productos</a>
+     <a href="Nosotros.html">Nosotros</a>
+      <a href="Contactanos.html" class="active">Contáctanos</a>
+    </div>
+    <div class="container-user">
+      <a href="sesion.html"><i class="fa-solid fa-user"></i></a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="hero-badge">✦ Estamos aquí para ayudarte</div>
+    <h1>¿Tienes alguna <span>pregunta?</span></h1>
+    <p>Nuestro equipo de soporte está disponible para ayudarte con tus pedidos, productos y financiamiento estudiantil.</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="contact-wrap">
+
+    <!-- LEFT: Info -->
+    <div class="info-col">
+
+      <div class="info-card">
+        <div class="info-icon ic-blue">📞</div>
+        <div class="info-text">
+          <h3>Teléfono</h3>
+          <a href="tel:+18095550100">+1 (809) 555-0100</a>
+          <a href="tel:+18295550100">+1 (829) 555-0100</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon ic-mid">📧</div>
+        <div class="info-text">
+          <h3>Correo electrónico</h3>
+          <a href="mailto:soporte@novamind.do">soporte@novamind.do</a>
+          <a href="mailto:ventas@novamind.do">ventas@novamind.do</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon ic-green">🕐</div>
+        <div class="info-text">
+          <h3>Horario de atención</h3>
+          <div class="horario">
+            <div class="h-row"><span class="dia">Lunes – Viernes</span><span class="hora">8:00 AM – 7:00 PM</span></div>
+            <div class="h-row"><span class="dia">Sábado</span><span class="hora">9:00 AM – 5:00 PM</span></div>
+            <div class="h-row"><span class="dia">Domingo</span><span class="cerrado">Cerrado</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon ic-soft">📍</div>
+        <div class="info-text">
+          <h3>Ubicación</h3>
+          <p>Av. Juan Pablo Duarte, Palza BellaTerra Mall</p>
+          <p>Santiago, República Dominicana</p>
+        </div>
+      </div>
+
+      <div class="promo-card">
+        <div class="pc-icon">⚡</div>
+        <div>
+          <h4>Soporte prioritario en exámenes</h4>
+          <p>Atención 24/7 durante períodos de parciales y finales.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="form-card">
+      <div id="formWrap">
+        <h2>Envíanos un mensaje</h2>
+        <p class="form-sub">Completa el formulario y te responderemos lo antes posible.</p>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="c-nombre">Nombre</label>
+            <div class="inp-wrap">
+              <span class="inp-icon">👤</span>
+              <input type="text" id="c-nombre" placeholder="Tu nombre" oninput="clearE('e-nombre','c-nombre')">
+            </div>
+            <div class="ferr" id="e-nombre">Ingresa tu nombre.</div>
+          </div>
+          <div class="form-group">
+            <label for="c-apellido">Apellido</label>
+            <div class="inp-wrap">
+              <span class="inp-icon">👤</span>
+              <input type="text" id="c-apellido" placeholder="Tu apellido">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-email">Correo electrónico</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">📧</span>
+            <input type="email" id="c-email" placeholder="tucorreo@universidad.edu.do" oninput="clearE('e-email','c-email')">
+          </div>
+          <div class="ferr" id="e-email">Ingresa un correo válido.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-tel">Teléfono <span class="opt">(opcional)</span></label>
+          <div class="inp-wrap">
+            <span class="inp-icon">📞</span>
+            <input type="tel" id="c-tel" placeholder="(809) 000-0000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-tema">Tema</label>
+          <div class="inp-wrap">
+            <span class="inp-icon">📋</span>
+            <select class="fsel" id="c-tema">
+              <option value="">Selecciona un tema</option>
+              <option>Consulta sobre un producto</option>
+              <option>Estado de mi pedido</option>
+              <option>Financiamiento estudiantil</option>
+              <option>Garantía y soporte técnico</option>
+              <option>Devoluciones y cambios</option>
+              <option>Envío a campus</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="c-msg">Mensaje</label>
+          <div class="inp-wrap">
+            <span class="inp-icon top">✏️</span>
+            <textarea id="c-msg" placeholder="Cuéntanos en qué podemos ayudarte..." maxlength="500" oninput="updateChar(); clearE('e-msg','c-msg')"></textarea>
+          </div>
+          <div class="char-info" id="charInfo">0 / 500 caracteres</div>
+          <div class="ferr" id="e-msg">Por favor escribe tu mensaje.</div>
+        </div>
+
+        <button class="btn-submit" id="btnSend" onclick="enviar()">
+          <span>📨</span> Enviar mensaje
+        </button>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-box" id="successBox">
+        <div class="suc-icon">✅</div>
+        <h3>¡Mensaje enviado!</h3>
+        <p>Gracias por contactarnos. Un miembro de nuestro equipo revisará tu mensaje y te responderá en menos de 24 horas hábiles.</p>
+        <button class="btn-again" onclick="resetForm()">Enviar otro mensaje</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="faq-inner">
+      <div class="sec-header">
+        <h2>Preguntas frecuentes</h2>
+        <p>Respuestas rápidas a las dudas más comunes</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            ¿Hacen envíos a todas las universidades del país?
+            <span class="faq-arr">▼</span>
+          </div>
+          <div class="faq-a">Sí, realizamos envíos directos a más de 20 campus universitarios en todo el país, incluyendo PUCMM, UASD, UNPHU, INTEC, APEC y muchas más. El envío llega en 24 a 48 horas hábiles.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            ¿Cómo funciona el financiamiento estudiantil?
+            <span class="faq-arr">▼</span>
+          </div>
+          <div class="faq-a">Ofrecemos planes de hasta 12 cuotas sin interés presentando tu carnet universitario vigente. No se requiere fiador. El proceso es 100% en línea y la aprobación es inmediata en la mayoría de los casos.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            ¿Cuánto tiempo tiene la garantía de los productos?
+            <span class="faq-arr">▼</span>
+          </div>
+          <div class="faq-a">Todos nuestros equipos principales (laptops y tablets) cuentan con 2 años de garantía oficial. Los accesorios tienen entre 6 meses y 1 año de garantía dependiendo del producto.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            ¿Puedo devolver un producto si no me satisface?
+            <span class="faq-arr">▼</span>
+          </div>
+          <div class="faq-a">Sí, tienes 7 días calendario desde la recepción para solicitar una devolución o cambio, siempre que el producto esté en su empaque original y sin uso. Contáctanos por correo o teléfono para iniciar el proceso.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            ¿Ofrecen soporte técnico después de la compra?
+            <span class="faq-arr">▼</span>
+          </div>
+          <div class="faq-a">¡Sí! Nuestro equipo de soporte técnico está disponible de lunes a viernes. Durante períodos de exámenes ofrecemos asistencia 24/7 para que ningún problema técnico te detenga.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-brand">Nova<span>Mind</span></div>
+    <div class="f-sub">Tecnología para estudiantes</div>
+    <div class="f-links">
+      <a href="#">Productos</a><a href="#">Nosotros</a><a href="#">Soporte</a>
+      <a href="#">Política de privacidad</a><a href="#">Términos de uso</a>
+    </div>
+    <div class="f-copy">© 2026 NovaMind. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    function updateChar() {
+      const n = document.getElementById('c-msg').value.length;
+      const el = document.getElementById('charInfo');
+      el.textContent = n + ' / 500 caracteres';
+      el.className = 'char-info' + (n > 420 ? ' warn' : '');
+    }
+
+    function clearE(errId, inputId) {
+      document.getElementById(errId).classList.remove('show');
+      document.getElementById(inputId).classList.remove('err');
+    }
+
+    function showE(errId, inputId) {
+      document.getElementById(errId).classList.add('show');
+      document.getElementById(inputId).classList.add('err');
+    }
+
+    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    function enviar() {
+      const nombre = document.getElementById('c-nombre').value.trim();
+      const email  = document.getElementById('c-email').value.trim();
+      const msg    = document.getElementById('c-msg').value.trim();
+      let ok = true;
+      if (!nombre)        { showE('e-nombre','c-nombre'); ok = false; }
+      if (!isEmail(email)){ showE('e-email','c-email');   ok = false; }
+      if (!msg)           { showE('e-msg','c-msg');        ok = false; }
+      if (!ok) return;
+
+      const btn = document.getElementById('btnSend');
+      btn.innerHTML = '<span>⏳</span> Enviando…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('formWrap').style.display = 'none';
+        document.getElementById('successBox').classList.add('show');
+      }, 1200);
+    }
+
+    function resetForm() {
+      ['c-nombre','c-apellido','c-email','c-tel','c-msg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('c-tema').value = '';
+      updateChar();
+      const btn = document.getElementById('btnSend');
+      btn.innerHTML = '<span>📨</span> Enviar mensaje';
+      btn.disabled = false;
+      document.getElementById('formWrap').style.display = 'block';
+      document.getElementById('successBox').classList.remove('show');
+    }
+
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+    }
+  </script>
+  <script src="global.js"></script>
+</body>
+</html>

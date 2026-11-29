@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Jaydelin Paulino Hernández & Karla Gonzalez Rodriguez">
+  <title>NovaMind | Tienda Tecnológica</title>
+  <link rel="icon" href="logo.ico">
+  <link rel="stylesheet" href="sesion.css">
+  
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="Untitled-1.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="NovaMind logo.png" alt="NovaMind logo">
+      </div>
+      <span class="nav-brand">Nova<span>Mind</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="Productos.html">Productos</a>
+      <a href="Nosotros.html">Nosotros</a>
+       <a href="Contactanos.html">Contactanos</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="auth-card">
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Iniciar sesión</button>
+        <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Crear cuenta</button>
+      </div>
+
+      <!-- ── LOGIN PANEL ── -->
+      <div class="auth-panel active" id="panel-login">
+        <div id="login-form-wrap">
+          <div class="auth-header">
+            <div class="auth-icon">👋</div>
+            <h2>¡Bienvenido de nuevo!</h2>
+            <p>Ingresa tus datos para acceder a tu cuenta NovaMind.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="login-email">Correo electrónico</label>
+            <div class="input-wrap">
+              <span class="input-icon">📧</span>
+              <input type="email" id="login-email" placeholder="tucorreo@universidad.edu.do" oninput="clearErr('login-email-err')">
+            </div>
+            <div class="field-error" id="login-email-err">Ingresa un correo válido.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-pw">Contraseña</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-pw" placeholder="Tu contraseña" oninput="clearErr('login-pw-err')">
+              <button class="toggle-pw" onclick="togglePw('login-pw', this)" type="button">👁️</button>
+            </div>
+            <div class="field-error" id="login-pw-err">Ingresa tu contraseña.</div>
+          </div>
+
+          <a href="#" class="forgot-link" onclick="showToast('📧 Te enviaremos un enlace de recuperación'); return false;">¿Olvidaste tu contraseña?</a>
+
+          <div class="check-row">
+            <input type="checkbox" id="remember">
+            <label for="remember" style="font-weight:400; cursor:pointer;">Recordar mi sesión en este dispositivo</label>
+          </div>
+
+          <button class="btn-submit" onclick="submitLogin()">Iniciar sesión</button>
+
+          <div class="switch-link">
+            ¿No tienes cuenta? <button onclick="switchTab('register')">Regístrate gratis</button>
+          </div>
+        </div>
+
+        <!-- login success -->
+        <div class="success-box" id="login-success">
+          <div class="success-icon">🎉</div>
+          <h3>¡Sesión iniciada!</h3>
+          <p>Bienvenido de vuelta. Explora nuestro catálogo de tecnología estudiantil.</p>
+          <a href="Untitled-1.html" class="btn-home">Ir al inicio</a>
+        </div>
+      </div>
+
+      <!-- ── REGISTER PANEL ── -->
+      <div class="auth-panel" id="panel-register">
+        <div id="register-form-wrap">
+          <div class="auth-header">
+            <div class="auth-icon">🎓</div>
+            <h2>Crea tu cuenta</h2>
+            <p>Únete a más de 2,000 estudiantes que confían en NovaMind.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-nombre">Nombre</label>
+              <div class="input-wrap">
+             
+                <input type="text" id="reg-nombre" placeholder="María" oninput="clearErr('reg-nombre-err')">
+              </div>
+              <div class="field-error" id="reg-nombre-err">Ingresa tu nombre.</div>
+            </div>
+            <div class="form-group">
+              <label for="reg-apellido">Apellido</label>
+              <div class="input-wrap">
+               
+                <input type="text" id="reg-apellido" placeholder="Rodríguez">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Correo universitario</label>
+            <div class="input-wrap">
+              <span class="input-icon">📧</span>
+              <input type="email" id="reg-email" placeholder="tucorreo@universidad.edu.do" oninput="clearErr('reg-email-err')">
+            </div>
+            <div class="field-error" id="reg-email-err">Ingresa un correo válido.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-carrera">Carrera</label>
+            <div class="input-wrap">
+              <span class="input-icon">🎓</span>
+              <select class="form-select" id="reg-carrera">
+                <option value="">Selecciona tu carrera</option>
+                <option>Ingeniería de Software / Sistemas</option>
+                <option>Medicina</option>
+                <option>Derecho</option>
+                <option>Arquitectura</option>
+                <option>Administración de Empresas</option>
+                <option>Mercadeo</option>
+                <option>Psicología</option>
+                <option>Otra</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-pw">Contraseña</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-pw" placeholder="Mínimo 8 caracteres" oninput="checkStrength(); clearErr('reg-pw-err')">
+              <button class="toggle-pw" onclick="togglePw('reg-pw', this)" type="button">👁️</button>
+            </div>
+            <div class="field-error" id="reg-pw-err">La contraseña debe tener al menos 8 caracteres.</div>
+            <div class="pw-strength" id="pw-strength" style="display:none">
+              <div class="pw-bars">
+                <div class="pw-bar" id="bar1"></div>
+                <div class="pw-bar" id="bar2"></div>
+                <div class="pw-bar" id="bar3"></div>
+              </div>
+              <div class="pw-label" id="pw-label">Seguridad: —</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-pw2">Confirmar contraseña</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-pw2" placeholder="Repite tu contraseña" oninput="clearErr('reg-pw2-err')">
+              <button class="toggle-pw" onclick="togglePw('reg-pw2', this)" type="button">👁️</button>
+            </div>
+            <div class="field-error" id="reg-pw2-err">Las contraseñas no coinciden.</div>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="reg-terms">
+            <label for="reg-terms" style="font-weight:400; cursor:pointer;">
+              Acepto los <a href="#">Términos de uso</a> y la <a href="#">Política de privacidad</a> de NovaMind.
+            </label>
+          </div>
+
+          <button class="btn-submit" onclick="submitRegister()">Crear cuenta gratis</button>
+
+          <div class="switch-link">
+            ¿Ya tienes cuenta? <button onclick="switchTab('login')">Inicia sesión</button>
+          </div>
+        </div>
+
+        <!-- register success -->
+        <div class="success-box" id="register-success">
+          <div class="success-icon">✅</div>
+          <h3>¡Cuenta creada!</h3>
+          <p>Bienvenido a NovaMind. Ya puedes explorar más de 350 productos y aprovechar tu descuento de bienvenida.</p>
+          <a href="Untitled-1.html" class="btn-home">Ir al catálogo</a>
+        </div>
+      </div>
+
+    </div><!-- /auth-card -->
+  </div><!-- /main -->
+
+  <footer>
+    <div class="f-brand">Nova<span>Mind</span></div>
+    <div class="f-copy">© 2026 NovaMind. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    /* TABS */
+    function switchTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    /* TOGGLE PASSWORD VISIBILITY */
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      const isText = inp.type === 'text';
+      inp.type = isText ? 'password' : 'text';
+      btn.textContent = isText ? '👁️' : '🙈';
+    }
+
+    /* CLEAR ERROR */
+    function clearErr(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('show');
+      const inputId = id.replace('-err', '');
+      const inp = document.getElementById(inputId);
+      if (inp) inp.classList.remove('error');
+    }
+
+    function showErr(errId, inputId) {
+      document.getElementById(errId).classList.add('show');
+      if (inputId) document.getElementById(inputId).classList.add('error');
+    }
+
+    /* PASSWORD STRENGTH */
+    function checkStrength() {
+      const val = document.getElementById('reg-pw').value;
+      const wrap = document.getElementById('pw-strength');
+      const label = document.getElementById('pw-label');
+      const bars = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
+
+      if (!val) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^a-zA-Z0-9]/.test(val)) score++;
+
+      bars.forEach((b, i) => {
+        b.className = 'pw-bar';
+        if (i < score) b.classList.add(score === 1 ? 'weak' : score === 2 ? 'fair' : 'strong');
+      });
+      label.textContent = 'Seguridad: ' + ['Débil', 'Regular', 'Fuerte'][score - 1] || '—';
+      label.style.color = score === 1 ? '#e05252' : score === 2 ? '#f0a030' : '#0a6e3e';
+    }
+
+    /* VALIDATE EMAIL */
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    const API_BASE = 'http://127.0.0.1:3000/api';
+
+    async function submitLogin() {
+      const email = document.getElementById('login-email').value.trim();
+      const pw    = document.getElementById('login-pw').value;
+      let valid = true;
+
+      if (!isValidEmail(email)) { showErr('login-email-err', 'login-email'); valid = false; }
+      if (!pw) { showErr('login-pw-err', 'login-pw'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.querySelector('#panel-login .btn-submit');
+      btn.textContent = 'Entrando…'; btn.disabled = true;
+
+      try {
+        const response = await fetch(`${API_BASE}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pw })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          showToast(data.message || 'Error al iniciar sesión');
+          btn.textContent = 'Iniciar sesión';
+          btn.disabled = false;
+          return;
+        }
+
+        // Guardar el usuario en localStorage para usarlo en el carrito
+        localStorage.setItem('novaMindUser', JSON.stringify(data.user));
+
+        document.getElementById('login-form-wrap').style.display = 'none';
+        document.getElementById('login-success').classList.add('show');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo conectar con el servidor.');
+        btn.textContent = 'Iniciar sesión';
+        btn.disabled = false;
+      }
+    }
+
+    async function submitRegister() {
+      const nombre = document.getElementById('reg-nombre').value.trim();
+      const apellido = document.getElementById('reg-apellido').value.trim();
+      const email  = document.getElementById('reg-email').value.trim();
+      const carrera = document.getElementById('reg-carrera').value;
+      const pw     = document.getElementById('reg-pw').value;
+      const pw2    = document.getElementById('reg-pw2').value;
+      const terms  = document.getElementById('reg-terms').checked;
+      let valid = true;
+
+      if (!nombre) { showErr('reg-nombre-err', 'reg-nombre'); valid = false; }
+      if (!isValidEmail(email)) { showErr('reg-email-err', 'reg-email'); valid = false; }
+      if (pw.length < 8) { showErr('reg-pw-err', 'reg-pw'); valid = false; }
+      if (pw !== pw2) { showErr('reg-pw2-err', 'reg-pw2'); valid = false; }
+      if (!terms) { showToast('⚠️ Debes aceptar los términos para continuar'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.querySelector('#panel-register .btn-submit');
+      btn.textContent = 'Creando cuenta…'; btn.disabled = true;
+
+      try {
+        const response = await fetch(`${API_BASE}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, apellido, email, carrera, password: pw })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          showToast(data.message || 'Error al crear cuenta');
+          btn.textContent = 'Crear cuenta gratis';
+          btn.disabled = false;
+          return;
+        }
+
+        document.getElementById('register-form-wrap').style.display = 'none';
+        document.getElementById('register-success').classList.add('show');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo conectar con el servidor.');
+        btn.textContent = 'Crear cuenta gratis';
+        btn.disabled = false;
+      }
+    }
+
+    /* TOAST */
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+  </script>
+  <script src="global.js"></script>
+</body>
+</html>
